@@ -67,6 +67,15 @@ Refer to the presentation instructions after completing the worksheet.
 </ol>
 
 </subsection>
+<subsection xml:id="sec-student-sets">
+  <title>Individualized Problem Sets</title>
+  <p>Select your assigned student number (1-25) to load your exercises.</p>
+  <interactive xml:id="student-set-generator" platform="html" width="100%" aspect="4:3" source="interactives/set-generator.html">
+    <static>
+      <p>Interactive exercise selector (available in the HTML version).</p>
+    </static>
+  </interactive>
+</subsection>
 
 <subsection xml:id="Vassignments">
 

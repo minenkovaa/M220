@@ -1848,5 +1848,307 @@ The central idea of the section is that the inner product is the tool that creat
   </p>
 
 </subsection>
+<subsection xml:id="linear-algebra-2">
+    <title>Linear Algebra 2</title>
 
-</section>
+    <subsubsection xml:id="gram-schmidt">
+        <title>The Gram-Schmidt Process</title>
+
+        <objectives>
+            <ul>
+                <li>Add the Gram-Schmidt Process to the techniques learned in linear algebra.</li>
+                <li>Construct orthogonal and orthonormal bases.</li>
+                <li>Apply orthogonalization to matrix factorizations.</li>
+            </ul>
+        </objectives>
+
+        <p>
+            The process of converting a basis into an orthogonal basis is called the
+            <term>Gram-Schmidt Process</term>.
+        </p>
+
+        <theorem xml:id="thm-gram-schmidt">
+            <title>Gram-Schmidt Process</title>
+            <statement>
+                <p>
+                    Let
+                    <m>W \neq \{\mathbf{0}\}</m>
+                    be a subspace of
+                    <m>\mathbb{R}^n</m>
+                    with basis
+                    <m>\{\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_p\}</m>.
+                </p>
+
+                <md>
+\begin{aligned}
+\mathbf{u}_1 &amp;= \mathbf{x}_1,\\
+\mathbf{u}_2 &amp;= \mathbf{x}_2 -
+\frac{\langle \mathbf{x}_2,\mathbf{u}_1\rangle}
+{\langle \mathbf{u}_1,\mathbf{u}_1\rangle}
+\mathbf{u}_1,\\
+\mathbf{u}_3 &amp;= \mathbf{x}_3 -
+\frac{\langle \mathbf{x}_3,\mathbf{u}_1\rangle}
+{\langle \mathbf{u}_1,\mathbf{u}_1\rangle}
+\mathbf{u}_1 -
+\frac{\langle \mathbf{x}_3,\mathbf{u}_2\rangle}
+{\langle \mathbf{u}_2,\mathbf{u}_2\rangle}
+\mathbf{u}_2,
+\end{aligned}
+                </md>
+
+                <p>
+                    Continuing this process produces vectors
+                    <m>\mathbf{u}_1,\ldots,\mathbf{u}_p</m>
+                    that form an orthogonal basis for
+                    <m>W</m>.
+                </p>
+
+                <p>
+                    Normalizing each vector gives an orthonormal basis.
+                </p>
+            </statement>
+        </theorem>
+
+        <exercise>
+            <statement>
+                Use the Gram-Schmidt process to convert a basis
+                <m>\{\mathbf{v}_1,\mathbf{v}_2,\mathbf{v}_3\}</m>
+                into an orthogonal basis.
+            </statement>
+        </exercise>
+    </subsubsection>
+
+    <subsubsection xml:id="qr-factorization">
+        <title>QR Factorization</title>
+
+        <theorem xml:id="thm-qr">
+            <title>QR Factorization Theorem</title>
+            <statement>
+                <p>
+                    Let
+                    <m>A \in \mathbb{R}^{m\times n}</m>
+                    have linearly independent columns.
+                    Then
+                </p>
+
+                <me>A = QR</me>
+
+                <p>
+                    where
+                </p>
+
+                <ul>
+                    <li>
+                        <m>Q</m> is an <m>m\times n</m> matrix whose columns form an orthonormal basis for
+                        <m>\operatorname{Col}(A)</m>;
+                    </li>
+                    <li>
+                        <m>R</m> is an invertible upper-triangular
+                        <m>n\times n</m> matrix with positive diagonal entries.
+                    </li>
+                </ul>
+            </statement>
+        </theorem>
+
+        <p>
+            The matrix <m>Q</m> is typically obtained by applying the
+            Gram-Schmidt process to the columns of <m>A</m>.
+        </p>
+
+        <exercise>
+            <statement>
+                Find a QR factorization of a matrix with linearly independent columns.
+            </statement>
+        </exercise>
+    </subsubsection>
+
+    <subsubsection xml:id="least-squares">
+        <title>Least-Squares Problems</title>
+
+        <objectives>
+            <ul>
+                <li>Find least-squares solutions of inconsistent systems.</li>
+                <li>Use normal equations.</li>
+                <li>Apply QR factorization to least-squares problems.</li>
+            </ul>
+        </objectives>
+
+        <definition xml:id="def-least-squares">
+            <statement>
+                <p>
+                    Let
+                    <m>A\in\mathbb{R}^{m\times n}</m>
+                    and
+                    <m>\mathbf{b}\in\mathbb{R}^m</m>.
+                    A vector
+                    <m>\hat{\mathbf{x}}</m>
+                    is called a
+                    <term>least-squares solution</term>
+                    of
+                    <m>A\mathbf{x}=\mathbf{b}</m>
+                    if
+                </p>
+
+                <me>
+\|\mathbf{b}-A\hat{\mathbf{x}}\|
+\le
+\|\mathbf{b}-A\mathbf{x}\|
+                </me>
+
+                <p>
+                    for every vector <m>\mathbf{x}</m>.
+                </p>
+            </statement>
+        </definition>
+
+        <theorem xml:id="thm-normal-equations">
+            <title>Normal Equations</title>
+            <statement>
+                <p>
+                    The least-squares solutions of
+                    <m>A\mathbf{x}=\mathbf{b}</m>
+                    are precisely the solutions of
+                </p>
+
+                <me>
+A^{T}A\mathbf{x}=A^{T}\mathbf{b}.
+                </me>
+            </statement>
+        </theorem>
+
+        <theorem xml:id="thm-ls-unique">
+            <title>Unique Least-Squares Solution</title>
+            <statement>
+                <p>
+                    The following statements are equivalent:
+                </p>
+
+                <ol>
+                    <li>The least-squares problem has a unique solution for every <m>\mathbf{b}</m>.</li>
+                    <li>The columns of <m>A</m> are linearly independent.</li>
+                    <li><m>A^TA</m> is invertible.</li>
+                </ol>
+
+                <p>
+                    When these conditions hold, the unique least-squares solution is
+                </p>
+
+                <me>
+\hat{\mathbf{x}}
+=
+(A^TA)^{-1}A^T\mathbf{b}.
+                </me>
+            </statement>
+        </theorem>
+
+        <definition xml:id="def-ls-error">
+            <statement>
+                <p>
+                    The <term>least-squares error</term> is
+                </p>
+
+                <me>
+\|A\hat{\mathbf{x}}-\mathbf{b}\|.
+                </me>
+            </statement>
+        </definition>
+
+        <theorem xml:id="thm-ls-qr">
+            <title>Least Squares Using QR Factorization</title>
+            <statement>
+                <p>
+                    Suppose
+                    <m>A=QR</m>
+                    is a QR factorization of a matrix whose columns are linearly independent.
+                    Then the unique least-squares solution is
+                </p>
+
+                <me>
+\hat{\mathbf{x}}
+=
+R^{-1}Q^T\mathbf{b}.
+                </me>
+            </statement>
+        </theorem>
+
+        <exercise>
+            <statement>
+                Use both the normal equations and QR factorization to solve a least-squares problem.
+            </statement>
+        </exercise>
+    
+
+
+</subsubsection>
+  </subsection>
+  
+  <subsection xml:id="sec-orthogonal-projections">
+    <title>Orthogonal Projections</title>
+
+    <p>
+      An <term>orthogonal projection</term> is a linear transformation
+      that maps a vector onto a subspace along a direction orthogonal to
+      that subspace.
+    </p>
+
+    <definition xml:id="def-orthogonal-projection">
+      <title>Orthogonal Projection</title>
+
+      <p>
+        Let <m>W</m> be a subspace of <m>\mathbb{R}^n</m>.
+        The orthogonal projection of a vector <m>x\in\mathbb{R}^n</m>
+        onto the subspace <m>W</m> is the unique vector
+        <m>\operatorname{proj}_W(x)\in W</m>
+        such that
+      </p>
+
+      <me>
+      x-\operatorname{proj}_W(x)\in W^\perp.
+      </me>
+    </definition>
+    </subsection>
+    <p>
+      The orthogonal projection of <m>x</m> onto <m>W</m> is the vector in
+      <m>W</m> that is closest to <m>x</m>. 
+    </p>
+    <theorem xml:id="thm-projectionorthobasis">
+      <statement>
+        <p> If <m>\{u_1,u_2,\ldots,u_m\}</m> is an orthogonal basis for a subspace <m>W</m> of <m>\mathbb{R}^n</m>, then the orthogonal projection of a vector <m>x\in\mathbb{R}^n</m> onto <m>W</m> is given by
+      
+        </p>
+        <me>
+        \operatorname{proj}_W(x)
+        =
+        \sum_{i=1}^{m}
+        \frac{x\cdot u_i}{u_i\cdot u_i}u_i.
+        </me>
+      </statement>
+    </theorem>
+    
+    <subsection xml:id="subsec-Orthogonaldecomposition">
+      <title>Orthogonal Decomposition</title>
+      <p> 
+        The <term>orthogonal decomposition</term> of a vector <m>x\in\mathbb{R}^n</m>
+        with respect to a subspace <m>W</m> is the unique expression of <m>x</m>
+        as the sum of a vector in <m>W</m> and a vector in <m>W^\perp</m>.
+      </p>
+      <theorem xml:id="thm-orthogonal-decomposition">
+        <title>Orthogonal Decomposition Theorem</title>
+        <statement>
+          <p>
+            Let <m>W</m> be a subspace of <m>\mathbb{R}^n</m>.
+            Then every vector <m>x\in\mathbb{R}^n</m> can be uniquely expressed as
+          </p>
+
+          <me>
+          x = \operatorname{proj}_W(x) + (x - \operatorname{proj}_W(x)),
+          </me>
+
+          <p>
+            where <m>\operatorname{proj}_W(x)\in W</m> and
+            <m>x - \operatorname{proj}_W(x)\in W^\perp</m>.
+          </p>
+        </statement>
+      </theorem>
+    </subsection>
+    </section>
