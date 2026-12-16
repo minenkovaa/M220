@@ -1847,10 +1847,6 @@ The central idea of the section is that the inner product is the tool that creat
     https://ximera.osu.edu/oerlinalg/LinearAlgebra/RTH-0015/main.
   </p>
 
-</subsection>
-<subsection xml:id="linear-algebra-2">
-    <title>Linear Algebra 2</title>
-
     <subsubsection xml:id="gram-schmidt">
         <title>The Gram-Schmidt Process</title>
 
